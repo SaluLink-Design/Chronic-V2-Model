@@ -1,65 +1,91 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { useState } from 'react';
+import { PlusIcon, EyeIcon } from '@heroicons/react/24/outline';
+import WorkflowStepper from '@/components/WorkflowStepper';
+import { WorkflowStep } from '@/types';
+
+export default function Dashboard() {
+  const [currentStep, setCurrentStep] = useState<WorkflowStep>('note-input');
+  const [showNewCase, setShowNewCase] = useState(false);
+
+  const handleNewCase = () => {
+    setShowNewCase(true);
+    setCurrentStep('note-input');
+  };
+
+  const handleViewCases = () => {
+    setShowNewCase(false);
+    // Navigate to cases view
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="h-full bg-gray-50">
+      {/* Header */}
+      <div className="bg-white border-b border-gray-200 px-6 py-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-xl">A</span>
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900">Authi 1.0</h1>
+              <p className="text-sm text-gray-500">ClinicalBERT Integration</p>
+            </div>
+          </div>
+          
+          <div className="flex space-x-3">
+            <button
+              onClick={handleViewCases}
+              className="flex items-center space-x-2 px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              <EyeIcon className="w-5 h-5" />
+              <span>View Cases</span>
+            </button>
+            
+            <button
+              onClick={handleNewCase}
+              className="flex items-center space-x-2 px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <PlusIcon className="w-5 h-5" />
+              <span>New Case</span>
+            </button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 p-6">
+        {showNewCase ? (
+          <WorkflowStepper 
+            currentStep={currentStep} 
+            onStepChange={setCurrentStep}
+            onComplete={() => setShowNewCase(false)}
+          />
+        ) : (
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center py-12">
+              <div className="w-24 h-24 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-white font-bold text-3xl">S</span>
+              </div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                Welcome to SaluLink Chronic Treatment
+              </h2>
+              <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                Streamline your chronic condition documentation workflow with ClinicalBERT analysis, 
+                ICD-code mapping, treatment basket selection, and automated claim generation.
+              </p>
+              <button
+                onClick={handleNewCase}
+                className="inline-flex items-center space-x-2 px-6 py-3 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors text-lg"
+              >
+                <PlusIcon className="w-6 h-6" />
+                <span>Start New Case</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
